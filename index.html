@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="productApp">
+<head>
+    <meta charset="UTF-8" />
+    <title>AngularJS Product Catalog</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Product Catalog</h1>
+        <nav>
+            <a href="#!/home">Home</a> |
+            <a href="#!/products">Products</a>
+        </nav>
+        <div ng-view></div>
+    </div>
+
+    <script>
+        var app = angular.module('productApp', ['ngRoute', 'ngAnimate']);
+
+        // Routing Configuration
+        app.config(function($routeProvider) {
+            $routeProvider
+            .when('/home', {
+                templateUrl: 'home.html'
+            })
+            .when('/products', {
+                templateUrl: 'products.html',
+                controller: 'ProductController'
+            })
+            .otherwise({
+                redirectTo: '/home'
+            });
+        });
+
+        // Controller
+        app.controller('ProductController', function($scope, $http) {
+            $scope.products = [];
+            $http.get('https://fakestoreapi.com/products')
+            .then(function(response) {
+                $scope.products = response.data;
+            })
+            .catch(function(error) {
+                console.error("Error fetching products:", error);
+            });
+        });
+
+        // Component Definition
+        app.component('productItem', {
+            bindings: {
+                product: '<'
+            },
+            template: `
+                <div class="product-card">
+                    <h3>{{$ctrl.product.title}}</h3>
+                    <p>{{$ctrl.product.description | limitTo:100}}...</p>
+                    <strong>Price: ${{$ctrl.product.price}}</strong>
+                </div>
+            `,
+            controller: function() {}
+        });
+    </script>
+
+</body>
+</html>

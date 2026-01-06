@@ -1,0 +1,9 @@
+<div class="products" ng-if="products.length">
+    <div ng-repeat="product in products" class="fade">
+        <product-item product="product"></product-item>
+    </div>
+</div>
+
+<div ng-if="!products.length">
+    <p>Loading products...</p>
+</div>

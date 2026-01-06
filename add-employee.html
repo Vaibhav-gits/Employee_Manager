@@ -1,0 +1,29 @@
+<h2>Add New Employee</h2>
+<form name="empForm" ng-submit="addEmployee()" novalidate>
+
+    <div class="mb-3">
+        <label>Name:</label>
+        <input type="text" name="name" class="form-control" ng-model="employee.name" required>
+        <small class="text-danger" ng-show="empForm.name.$touched && empForm.name.$error.required">
+            Name is required
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label>Position:</label>
+        <input type="text" name="position" class="form-control" ng-model="employee.position" required>
+        <small class="text-danger" ng-show="empForm.position.$touched && empForm.position.$error.required">
+            Position is required
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label>Salary:</label>
+        <input type="number" name="salary" class="form-control" ng-model="employee.salary" required>
+        <small class="text-danger" ng-show="empForm.salary.$touched && empForm.salary.$error.required">
+            Salary is required
+        </small>
+    </div>
+
+    <button type="submit" class="btn btn-success" ng-disabled="empForm.$invalid">Add Employee</button>
+</form>

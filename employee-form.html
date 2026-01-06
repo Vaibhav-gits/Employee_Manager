@@ -1,0 +1,59 @@
+<div class="form-panel emp-card animate__fadeIn">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">{{ editMode ? 'Edit Employee' : 'Add New Employee' }}</h4>
+    <a class="btn btn-sm btn-outline-secondary" href="#!/list"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+
+  <form name="empForm" novalidate ng-submit="saveEmployee()">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" class="form-control" ng-model="employee.name" required ng-minlength="3">
+        <div class="text-danger small mt-1" ng-show="empForm.name.$touched && empForm.name.$invalid">
+          <span ng-show="empForm.name.$error.required">Name is required.</span>
+          <span ng-show="empForm.name.$error.minlength">Minimum 3 characters.</span>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Position</label>
+        <input type="text" name="position" class="form-control" ng-model="employee.position" required>
+        <div class="text-danger small mt-1" ng-show="empForm.position.$touched && empForm.position.$invalid">
+          Position is required.
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Salary (₹)</label>
+        <input type="number" name="salary" class="form-control" ng-model="employee.salary" required min="0">
+        <div class="text-danger small mt-1" ng-show="empForm.salary.$touched && empForm.salary.$invalid">
+          Valid salary required.
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Department</label>
+        <select class="form-select" ng-model="employee.department">
+          <option value="">Select</option>
+          <option>Development</option>
+          <option>Design</option>
+          <option>QA</option>
+          <option>HR</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Joining Date</label>
+        <input type="date" class="form-control" ng-model="employee.joined">
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button class="btn btn-outline-secondary" type="button" ng-click="reset()">Reset</button>
+        <button class="btn btn-primary" ng-disabled="empForm.$invalid" type="submit">
+          <i class="fa-solid" ng-class="editMode ? 'fa-pen' : 'fa-plus'"></i>
+          {{ editMode ? 'Update' : 'Add' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
